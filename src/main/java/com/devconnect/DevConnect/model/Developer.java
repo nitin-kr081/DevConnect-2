@@ -7,106 +7,109 @@ import java.util.List;
 public class Developer {
     private Long id;
     private String name;
+    private String phoneNumber;
     private String email;
     private String bio;
     private String city;
     private List<String> skills;
     private String linkedInURL;
-    private String githubURL;
+    private String githubInURL;
     private Double yearsOfExperience;
     private LocalDateTime createdAt;
 
-    public Developer(){
+
+    public Developer() {
         createdAt = LocalDateTime.now();
     }
 
-    public Developer(Long id, String name, String email){
-        this.id = id;
+    public Developer(String name, String email, String phoneNumber) {
         this.name = name;
         this.email = email;
+        this.phoneNumber = phoneNumber;
         this.skills = new ArrayList<>();
         createdAt = LocalDateTime.now();
     }
 
-    // Getters and Setters
-    public Long getId(){
+    // ─── Getters and Setters ─────────────────────────────────────
+    public Long getId() {
         return id;
     }
 
-    public void setId(Long id){
+    public void setId(Long id) {
         this.id = id;
     }
 
-    public String getName(){
+    public String getName() {
         return name;
     }
 
-    public void setName(String name){
+    public void setName(String name) {
         this.name = name;
     }
 
-    public String getEmail(){
+    public String getEmail() {
         return email;
     }
 
-    public void setEmail(String email){
+    public void setEmail(String email) {
         this.email = email;
     }
 
-    public String getBio(){
+    public String getBio() {
         return bio;
     }
 
-    public void setBio(String bio){
+    public void setBio(String bio) {
         this.bio = bio;
     }
 
-    public List<String> getSkills(){
+    public List<String> getSkills() {
         return skills;
     }
 
-    public void setSkills(List<String> skills){
-        if(skills == null){
+    // Is this method safe?
+    public void setSkills(List<String> skills) {
+        if (skills == null) {
             this.skills = skills;
         }
     }
 
-    public void addSkill(String skill){
-        if(skills == null){
+    public void addSkill(String skill) {
+        if (skills == null) {
             skills = new ArrayList<>();
         }
         this.skills.add(skill);
     }
 
-    public void addSkills(List<String> skills){
-        if(skills == null){
+    public void addSkills(List<String> skills) {
+        if (skills == null) {
             this.skills = skills;
-        }else{
+        } else {
             this.skills.addAll(skills);
         }
     }
 
-    public String getLinkedInURL(){
+    public String getLinkedInURL() {
         return linkedInURL;
     }
 
-    public void setLinkedInURL(String linkedInURL){
+    public void setLinkedInURL(String linkedInURL) {
         this.linkedInURL = linkedInURL;
     }
 
-    public String getGithubURL(){
-        return githubURL;
+    public String getGithubInURL() {
+        return githubInURL;
     }
 
-    public void setGithubURL(String githubURL){
-        this.githubURL = githubURL;
+    public void setGithubInURL(String githubInURL) {
+        this.githubInURL = githubInURL;
     }
 
-    public Double getYearsOfExperience(){
+    public Double getYearsOfExperience() {
         return yearsOfExperience;
     }
 
-    public void setYearsOfExperience(Double yearsOfExperience){
+    public void setYearsOfExperience(Double yearsOfExperience) {
         this.yearsOfExperience = yearsOfExperience;
     }
 
@@ -114,11 +117,19 @@ public class Developer {
         return createdAt;
     }
 
-    public String getCity(){
+    public String getCity() {
         return city;
     }
 
-    public void setCity(String city){
+    public void setCity(String city) {
         this.city = city;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
     }
 }
