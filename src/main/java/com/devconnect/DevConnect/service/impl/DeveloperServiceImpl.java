@@ -164,7 +164,7 @@ public class DeveloperServiceImpl implements DeveloperService {
     }
 
     public Developer updateDeveloperEmail(Long id, String email) {
-
+        
         if (!developerStore.containsKey(id)) {
             return new Developer();
         }

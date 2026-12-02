@@ -37,6 +37,8 @@ public interface DeveloperService {
      */
     Developer updateDeveloper(Long id, Map<String, Object> updates);
 
+    Developer updateDeveloperName(Long id, String name);
 
+    Developer updateDeveloperEmail(Long id, String email);
 
 }
